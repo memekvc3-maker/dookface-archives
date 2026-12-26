@@ -1,15 +1,12 @@
-
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>The Dookface Archives</title>
 
 <style>
-* {
-  box-sizing: border-box;
-}
+* { box-sizing: border-box; }
 
 body {
   margin: 0;
@@ -20,7 +17,7 @@ body {
 
 header {
   background: #270d0d;
-  padding: 55px 20px;
+  padding: 55px 20px 30px;
   text-align: center;
   border-bottom: 3px solid #a22;
 }
@@ -31,15 +28,43 @@ header h1 {
   margin: 0;
 }
 
-header p {
-  color: #aaa;
-}
+header p { color: #aaa; }
 
 main {
   max-width: 850px;
   margin: 35px auto;
   padding: 20px;
 }
+
+nav {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 25px auto 0;
+}
+
+.tab-button {
+  background: #1c1c23;
+  color: #bbb;
+  border: 1px solid #555;
+  border-radius: 6px;
+  padding: 12px 20px;
+  font-size: 14px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 1px;
+}
+
+.tab-button:hover,
+.tab-button.active {
+  color: #ff6666;
+  border-color: #a22;
+  background: #351515;
+}
+
+.tab-panel { display: none; }
+.tab-panel.active { display: block; }
 
 section {
   background: #1c1c23;
@@ -54,6 +79,8 @@ h2 {
   border-bottom: 1px solid #444;
   padding-bottom: 10px;
 }
+
+h3 { color: #eee; }
 
 img {
   max-width: 100%;
@@ -71,10 +98,42 @@ img {
   font-weight: bold;
 }
 
+.essay-section p {
+  line-height: 1.7;
+  margin: 10px 0;
+}
+
+.essay-section .quote {
+  color: #ffb0b0;
+  border-left: 3px solid #a22;
+  padding-left: 14px;
+  font-style: italic;
+}
+
+.final-line {
+  margin-top: 35px;
+  padding: 25px 18px;
+  text-align: center;
+  color: #ff5555;
+  background: #270d0d;
+  border: 1px solid #a22;
+  border-radius: 8px;
+  font-size: clamp(20px, 4vw, 28px);
+  font-weight: bold;
+  letter-spacing: 0.5px;
+}
+
 footer {
   text-align: center;
   color: #777;
   padding: 30px;
+}
+
+@media (max-width: 600px) {
+  header h1 { font-size: 30px; }
+  main { margin: 20px auto; padding: 14px; }
+  section { padding: 18px; }
+  .tab-button { flex: 1 1 140px; }
 }
 </style>
 </head>
@@ -85,76 +144,198 @@ footer {
   <h1>THE DOOKFACE ARCHIVES</h1>
   <p>An investigation into the legendary Ferret of Planet Dook.</p>
   <p class="tag">CLASSIFIED INTERNET DOSSIER</p>
+
+  <nav aria-label="Main sections">
+    <button class="tab-button active" type="button" data-tab="dossier">01 — DOSSIER</button>
+    <button class="tab-button" type="button" data-tab="autopsy">02 — AUTOPSY</button>
+  </nav>
 </header>
 
 <main>
+<div id="dossier" class="tab-panel active">
+  <section>
+    <h2>01. The Subject</h2>
+    <h3>Sir Dookface McFerretballs</h3>
+    <p>
+      A mysterious Steam entity. A self-proclaimed
+      masculine ferret. A bacon enthusiast.
+      An internet personality beyond scientific comprehension.
+    </p>
+    <img src="perfil.png" alt="Steam profile screenshot">
+  </section>
 
-<section>
-  <h2>01. The Subject</h2>
-  <h3>Sir Dookface McFerretballs</h3>
-  <p>
-    A mysterious Steam entity. A self-proclaimed
-    masculine ferret. A bacon enthusiast.
-    An internet personality beyond scientific comprehension.
-  </p>
+  <section>
+    <h2>02. The Biography</h2>
+    <p>
+      A man who needs several paragraphs to explain
+      why he is not like everyone else.
+    </p>
+    <p>
+      Apparently, being a mysterious space ferret
+      requires an extensive terms and conditions document.
+    </p>
+  </section>
 
-  <img src="perfil.png" alt="Steam profile screenshot">
-</section>
+  <section>
+    <h2>03. Political Contradictions</h2>
+    <p>
+      Claims to be politically independent.
+      Displays political memes prominently.
+      Insists on explaining how independent he is.
+    </p>
+    <p>The investigation remains ongoing.</p>
+  </section>
 
-<section>
-  <h2>02. The Biography</h2>
-  <p>
-    A man who needs several paragraphs to explain
-    why he is not like everyone else.
-  </p>
-  <p>
-    Apparently, being a mysterious space ferret
-    requires an extensive terms and conditions document.
-  </p>
-</section>
+  <section>
+    <h2>04. Steam Statistics</h2>
+    <ul>
+      <li>Level: 84</li>
+      <li>Badges: 127</li>
+      <li>Reviews: 104</li>
+      <li>Screenshots: 77</li>
+      <li>Groups: 25</li>
+    </ul>
+  </section>
 
-<section>
-  <h2>03. Political Contradictions</h2>
-  <p>
-    Claims to be politically independent.
-    Displays political memes prominently.
-    Insists on explaining how independent he is.
-  </p>
-  <p>
-    The investigation remains ongoing.
-  </p>
-</section>
+  <section>
+    <h2>05. Final Verdict</h2>
+    <p class="score">11/10 CRINGE</p>
+    <p>
+      An NPC who wrote his own DLC.
+      A digital creature with more lore than a fantasy universe.
+    </p>
+    <p>
+      Planet Dook has been contacted for comment.
+      No response has been received.
+    </p>
+  </section>
+</div>
 
-<section>
-  <h2>04. Steam Statistics</h2>
-  <ul>
-    <li>Level: 84</li>
-    <li>Badges: 127</li>
-    <li>Reviews: 104</li>
-    <li>Screenshots: 77</li>
-    <li>Groups: 25</li>
-  </ul>
-</section>
+<div id="autopsy" class="tab-panel">
+  <section class="essay-section">
+    <h2>💀 SIR DOOKFACE MCFERRETBALLS: AUTOPSY OF A TERMINAL BRAINROT</h2>
+    <p>This profile is living proof that unrestricted internet access for too many years causes permanent, irreversible brain rot.</p>
+    <p>This man doesn't have a personality—he has a 2011 YouTube comment section squatting rent-free inside his skull.</p>
+  </section>
 
-<section>
-  <h2>05. Final Verdict</h2>
-  <p class="score">11/10 CRINGE</p>
-  <p>
-    An NPC who wrote his own DLC.
-    A digital creature with more lore than a fantasy universe.
-  </p>
-  <p>
-    Planet Dook has been contacted for comment.
-    No response has been received.
-  </p>
-</section>
+  <section class="essay-section">
+    <h2>1. The Name: Sir Dookface McFerretballs</h2>
+    <p>It reads like the name of a disgraced British aristocrat who got stripped of his title after getting caught rawdogging a plushie.</p>
+    <p class="quote">"Sir Dookface."</p>
+    <p>Sir of what, exactly? The Imperial Order of Unwashed Cage Stench?</p>
+    <p>"McFerretballs" sounds like someone lost a bet and had to legally adopt the first brain-dead thought that crawled across their smooth brain.</p>
+    <p>He doesn’t even need haters. His own username is a self-inflicted hate crime.</p>
+  </section>
 
+  <section class="essay-section">
+    <h2>2. The Bio: The Manifesto of a Man Starving for Attention</h2>
+    <p class="quote">"I don't add strangers."</p>
+    <p>Bro, nobody is trying to breach Area 51. People are just clicking "Add Friend" on Steam.</p>
+    <p>Your public profile picture is a ferret in a Santa hat. You’re not A-list. You’re not an eccentric billionaire. You’re not a nuclear physicist.</p>
+    <p>You're a chronically online guy with 127 badges who probably hasn't changed his PFP since the Obama administration.</p>
+    <p>And that bit about how social media ruined people's ability to introduce themselves...</p>
+    <p class="quote">MY BROTHER IN CHRIST, YOU WROTE A 30-PARAGRAPH MANIFESTO JUST TO SAY YOU'RE A GAY FERRET WHO LIKES BACON.</p>
+    <p>Irony didn't just hit you—it ran you over with an eighteen-wheeler, backed up to finish the job, and then sent you a friend request.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>3. The "Mysterious &amp; Sexy" Furry</h2>
+    <p class="quote">"I'm a sexy masculine ferret-shaped enigma."</p>
+    <p>I physically cannot recover from reading this.</p>
+    <p>This dude describes himself like some mythical demigod capable of seducing entire civilizations.</p>
+    <p>The reality: a guy hunched over a glowing monitor, 17 tabs open, losing a political argument, sporting a festive rodent avatar.</p>
+    <p class="quote">"Wrapped in mystery."</p>
+    <p>You aren't mysterious, bro. You are astronomically predictable.</p>
+    <p>The only actual mystery here is whether there’s a human being under that persona or just 14 years of dead forum posts fused into a sentient organism.</p>
+    <p>And "planet Dook, way out in Otter Space"...</p>
+    <p>Not even Pixar on a bad trip would have greenlit something that cringeworthy.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>4. His Politics: The Most Insufferable "Centrist" in the Western Hemisphere</h2>
+    <p>He claims he's neither left nor right.</p>
+    <p>Not liberal, not conservative.</p>
+    <p>He "thinks for himself."</p>
+    <p>He "follows no one."</p>
+    <p>HE IS AN INDIVIDUAL.</p>
+    <p>Dude, we get it. You don't belong to a party. You don't need to declare your bedroom a sovereign nation.</p>
+    <p>His profile has an anti-communist SpongeBob meme plastered right at the top, yet he claims to have "no political leanings."</p>
+    <p>It’s the exact same energy as wearing a campaign hat while screaming that you "don't care about politics."</p>
+    <p>And he feels compelled to break down his stance on every ideology like he's defending a PhD thesis titled Why I Am Special and Smarter Than Everyone Else Online.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>5. The Intellectual Superiority Complex</h2>
+    <p class="quote">"I'm an individual who can think for myself."</p>
+    <p>Always a hilarious quote, because it's exclusively used by guys who think regurgitating three lukewarm contrarian takes equals critical thinking.</p>
+    <p>He also preaches that people need to leave their echo chambers and go touch grass.</p>
+    <p>Coming from a man whose Steam profile is a literal shrine to his own digital existence.</p>
+    <p>104 reviews, 77 screenshots, 127 badges, and 25 groups.</p>
+    <p>My guy, your entire ecosystem is hosted on Valve’s servers. The closest you’ve ever come to touching grass is rendering foliage in a Skyrim screenshot.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>6. The Badge Hoarder</h2>
+    <p>Level 84.</p>
+    <p>127 badges.</p>
+    <p>This isn't gaming anymore. This is an unpaid administrative desk job.</p>
+    <p>I can genuinely picture this dude waking up, booting up Steam, and thinking:</p>
+    <p class="quote">"No fun today. Today we optimize the badge inventory."</p>
+    <p>He has more digital participation trophies than actual reasons to be proud of them.</p>
+    <p>And the worst part? He probably has the Steam trading card economy memorized down to the decimal, yet if you ask him why he collects them, he'll hit you with a 500-word essay on the collapse of Western civilization.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>☠️ The Final Demolition</h2>
+    <p>There is something deeply pathetic yet hilarious about this guy: he wants so badly to project this chill, unbothered, stoic lone-wolf vibe.</p>
+    <p>Yet every single pixel of his profile is screaming at the top of its lungs:</p>
+    <p class="quote">"PLEASE UNDERSTAND MY LORE. PLEASE DON'T LUMP ME IN WITH THE NORMIES. PLEASE READ MY 47 DISCLAIMERS BEFORE PERCEIVING ME."</p>
+    <p>He hates labels, yet he engineered an identity so artificially hyper-specific that he looks like a custom character made by someone who mashed random sliders without knowing what any of them did.</p>
+    <p>He isn't an enigma.</p>
+    <p>He isn't an alien lifeform.</p>
+    <p>He isn't a philosophical rebel.</p>
+    <p>He isn't misunderstood by society.</p>
+    <p>He's just a guy who turned his Steam page into a permanent museum of his insecurities, niche hobbies, and culture-war brainworms.</p>
+  </section>
+
+  <section class="essay-section">
+    <h2>FINAL VERDICT</h2>
+    <h3>Sir Dookface McFerretballs</h3>
+    <p class="score">An NPC who coded his own DLC.</p>
+    <p>His personality has the vibe of an abandoned Discord server, his philosophy reads like a 2009 YouTube comment, and his aesthetic looks like a bootleg cereal mascot that got banned from a furry convention.</p>
+    <p>He doesn't need political enemies. He needs to log off Steam, unplug his router, and realize there is an entire planet outside his bio.</p>
+    <p>And the final twist of the knife:</p>
+    <p>This man typed an entire novel about how unique, independent, and enigmatic he is, only to become the exact stereotype you’d pull up if you googled "cringe furry Steam profile" at 3 AM.</p>
+    <p>Planet Dook didn't exile him.</p>
+    <p>They dumped him on Earth because not even alien ferrets wanted to moderate his replies. 💀</p>
+  </section>
+
+  <div class="final-line">your profile doesn't even deserve a human written essay.</div>
+</div>
 </main>
 
 <footer>
   THE DOOKFACE ARCHIVES · 2026
   <p>A satirical commentary on a public online profile.</p>
 </footer>
+
+<script>
+const tabButtons = document.querySelectorAll(".tab-button");
+const tabPanels = document.querySelectorAll(".tab-panel");
+
+tabButtons.forEach((button) => {
+  button.addEventListener("click", () => {
+    const target = button.dataset.tab;
+
+    tabButtons.forEach((item) => item.classList.remove("active"));
+    tabPanels.forEach((panel) => panel.classList.remove("active"));
+
+    button.classList.add("active");
+    document.getElementById(target).classList.add("active");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+});
+</script>
 
 </body>
 </html>
